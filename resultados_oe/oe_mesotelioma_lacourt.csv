@@ -1,0 +1,10 @@
+﻿"grupo",notificados,esperado_principal,esperado_alternativo,razao_pct_principal,razao_pct_alternativa,razao_li,razao_ls
+"Masculino|Mesotelioma",78,7119.9,6608.9,1.10,1.18,1.03,1.36
+"Feminino|Mesotelioma",3,5125.4,2414.8,0.06,0.12,0.10,0.15
+"Mesotelioma",81,12245.2,9023.7,0.66,0.90,0.77,1.05
+"Feminino",118,29922.4,27211.8,0.39,0.43,0.33,0.57
+"Masculino",600,68208.2,67697.2,0.88,0.89,0.67,1.16
+"4 sitios|Feminino",79,28841.5,26130.9,0.27,0.30,0.23,0.39
+"4 sitios|Masculino",407,67141.7,66630.7,0.61,0.61,0.47,0.80
+"Total 7 sitios",718,98130.6,94909.1,0.73,0.76,0.57,0.99
+"Total 4 sitios",486,95983.2,92761.7,0.51,0.52,0.40,0.68

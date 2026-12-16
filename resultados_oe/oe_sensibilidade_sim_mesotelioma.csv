@@ -1,0 +1,13 @@
+﻿base,sexo,obitos_sim,paf_gbd,esperado_sim,notificados,razao_pct
+C45,masculino,1054,0.89525,943.588,78,8.2663
+C45,feminino,714,0.88506,631.930,3,0.4747
+C45,ambos,1768,,1575.518,81,5.1412
+C45+C38.4,masculino,2258,0.89525,2021.463,80,3.9575
+C45+C38.4,feminino,1970,0.88506,1743.561,5,0.2868
+C45+C38.4,ambos,4228,,3765.024,85,2.2576
+
+base,grupo,notificados,esperado,razao_pct
+C45,sete sitios,718,87460.910,0.8209
+C45,quatro sitios,486,85313.476,0.5697
+C45+C38.4,sete sitios,722,89650.416,0.8054
+C45+C38.4,quatro sitios,490,87502.982,0.5600

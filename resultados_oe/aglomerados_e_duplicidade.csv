@@ -1,0 +1,48 @@
+﻿bloco,indicador,valor
+duplicidade,"sete sitios, registros",718
+duplicidade,"sete sitios com sexo, ano de nascimento ou municipio de residencia vazio",1
+duplicidade,"chave estrita (sexo, ano de nascimento, municipio de residencia, CID de 3 caracteres, data de diagnostico): grupos repetidos",4
+duplicidade,chave estrita: registros excedentes,4
+duplicidade,chave ampla (sem data de diagnostico): grupos repetidos,51
+duplicidade,chave ampla: registros excedentes,66
+duplicidade,chave ampla: excedentes em 2007-2012,1
+duplicidade,chave ampla: excedentes em 2019-2023,61
+duplicidade,chave ampla: excedentes em 2013-2018,4
+duplicidade,chave ampla: excedentes nos quatro sitios ligados ao amianto,56
+duplicidade,chave ampla: grupos com datas de diagnostico diferentes,47
+RN pulmao 2019-2023,notificacoes de residentes,96
+RN pulmao 2019-2023,notificacoes no ano 2019,16
+RN pulmao 2019-2023,notificacoes no ano 2020,23
+RN pulmao 2019-2023,notificacoes no ano 2021,16
+RN pulmao 2019-2023,notificacoes no ano 2022,20
+RN pulmao 2019-2023,notificacoes no ano 2023,21
+RN pulmao 2019-2023,unidades notificadoras distintas,3
+RN pulmao 2019-2023,notificacoes da unidade mais frequente,93
+RN pulmao 2019-2023,municipios de residencia distintos,33
+RN pulmao 2019-2023,ano de diagnostico igual ao ano de notificacao,95
+RN pulmao 2019-2023,outras exposicoes (OUTRO_EXP) marcada sim,93
+RN pulmao 2019-2023,ocupacao CBO 621005,23
+RN pulmao 2019-2023,ocupacao CBO 715210,15
+RN pulmao 2019-2023,ocupacao CBO 716610,5
+RN pulmao 2019-2023,ocupacao CBO 231205,4
+RN pulmao 2019-2023,ocupacao CBO 632615,3
+Leucemia 2022,notificacoes,77
+Leucemia 2022,residentes em MG,64
+Leucemia 2022,residentes em PR,10
+Leucemia 2022,residentes em SC,1
+Leucemia 2022,residentes em GO,1
+Leucemia 2022,residentes em MT,1
+Leucemia 2022,digitadas de agosto a dezembro de 2022,55
+Leucemia 2022,diagnostico antes de 2022,70
+Leucemia 2022,ano de diagnostico 2011,1
+Leucemia 2022,ano de diagnostico 2015,3
+Leucemia 2022,ano de diagnostico 2016,8
+Leucemia 2022,ano de diagnostico 2017,14
+Leucemia 2022,ano de diagnostico 2018,19
+Leucemia 2022,ano de diagnostico 2019,15
+Leucemia 2022,ano de diagnostico 2020,5
+Leucemia 2022,ano de diagnostico 2021,5
+Leucemia 2022,ano de diagnostico 2022,7
+intervalo notificacao-diagnostico,2007-2012: diagnostico dois ou mais anos antes da notificacao,18 de 34
+intervalo notificacao-diagnostico,2013-2018: diagnostico dois ou mais anos antes da notificacao,43 de 149
+intervalo notificacao-diagnostico,2019-2023: diagnostico dois ou mais anos antes da notificacao,177 de 535

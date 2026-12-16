@@ -1,0 +1,23 @@
+﻿base,sitio,esperado_principal,esperado_reescalado,fator
+C45,Pulmão,73244.9,42763.5,0.5838
+C45,Mesotelioma,12245.2,1576.1,0.1287
+C45,Laringe,7866.3,5444.1,0.6921
+C45,Leucemia,1899.4,1899.4,1.0000
+C45,Nasofaringe,111.6,111.6,1.0000
+C45,Ovário,2626.7,324.0,0.1234
+C45,Rim,136.5,136.5,1.0000
+C45,Total,98130.6,52255.1,0.5325
+C45+C38.4,Pulmão,73244.9,48675.8,0.6646
+C45+C38.4,Mesotelioma,12245.2,3765.7,0.3075
+C45+C38.4,Laringe,7866.3,5885.2,0.7481
+C45+C38.4,Leucemia,1899.4,1899.4,1.0000
+C45+C38.4,Nasofaringe,111.6,111.6,1.0000
+C45+C38.4,Ovário,2626.7,893.6,0.3402
+C45+C38.4,Rim,136.5,136.5,1.0000
+C45+C38.4,Total,98130.6,61367.7,0.6254
+
+cenario,base,notificados,esperado,razao_pct,razao_li,razao_ls
+amianto reescalado,C45,718,52255.1,1.37,1.04,1.79
+amianto reescalado e teto do numerador,C45,1914,52255.1,3.66,2.78,4.78
+amianto reescalado,C45+C38.4,718,61367.7,1.17,0.89,1.53
+amianto reescalado e teto do numerador,C45+C38.4,1914,61367.7,3.12,2.37,4.07

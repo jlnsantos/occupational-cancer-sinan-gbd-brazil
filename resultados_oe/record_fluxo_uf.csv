@@ -1,0 +1,23 @@
+﻿"indicador",valor
+"registros brutos",7153
+"sem duplicata identica",7151
+"diagnostico especifico vazio ou sem codigo CID-10 valido",927
+"codigo CID-10 fora de C00-C97",343
+"C00-C97",5881
+"C00-C97 fora dos sete sitios",5163
+"sete sitios",718
+"sete sitios com sexo ignorado",0
+"sete sitios com sexo conhecido (analise)",718
+"todas: UF de residencia ausente",0
+"todas: UF de notificacao ausente",0
+"todas: com as duas UF",7151
+"todas: mesma UF",7051
+"todas: % mesma UF",98.6
+"pareadas: UF de residencia ausente",0
+"pareadas: UF de notificacao ausente",0
+"pareadas: com as duas UF",718
+"pareadas: mesma UF",703
+"pareadas: % mesma UF",97.9
+"UF com a mesma contagem nos dois criterios",15
+"UF com zero por residencia e >0 por notificacao",0
+"UF com >0 por residencia e zero por notificacao",4

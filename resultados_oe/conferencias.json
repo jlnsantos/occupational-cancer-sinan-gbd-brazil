@@ -1,0 +1,12 @@
+{
+  "celulas": 6188,
+  "sorteios": 2000,
+  "semente": 20261213,
+  "notificados_nos_pares_2007_2023": 718,
+  "notificados_sexo_ignorado_fora_da_razao": 0,
+  "esperado_brasil_2007_2023": 98131,
+  "esperado_soma_uf_2007_2023": 98200,
+  "diferenca_brasil_vs_soma_uf_pct": "0.07",
+  "notificados_brasil": 718,
+  "notificados_soma_uf": 718
+}

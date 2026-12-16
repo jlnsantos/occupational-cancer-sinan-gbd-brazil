@@ -1,0 +1,33 @@
+{
+  "celulas": 6188,
+  "sorteios": 2000,
+  "semente": 20261213,
+  "notificados_nos_pares_2007_2023": 718,
+  "notificados_sexo_ignorado_fora_da_razao": 0,
+  "esperado_brasil_2007_2023": 98131,
+  "esperado_soma_uf_2007_2023": 98200,
+  "diferenca_brasil_vs_soma_uf_pct": "0.07",
+  "notificados_brasil": 718,
+  "notificados_soma_uf": 718
+}
+
+== br_total
+Brasil 2007-2023   O=  718  E=  98131 (75273-129352)  O/E=0.73% (0.56-0.95)  [PAF óbitos 0.70%]
+
+== br_periodo
+2007-2012          O=   34  E=  30330 (23242-40016)  O/E=0.11% (0.08-0.15)  [PAF óbitos 0.11%]
+2013-2018          O=  149  E=  35414 (27173-46648)  O/E=0.42% (0.32-0.55)  [PAF óbitos 0.40%]
+2019-2023          O=  535  E=  32388 (24811-42720)  O/E=1.65% (1.25-2.16)  [PAF óbitos 1.57%]
+
+== br_sitio
+Laringe            O=   73  E=   7866 (4848-12598)  O/E=0.93% (0.58-1.51)  [PAF óbitos 0.93%]
+Leucemia           O=  188  E=   1899 (1022-3470)  O/E=9.90% (5.42-18.40)  [PAF óbitos 10.43%]
+Mesotelioma        O=   81  E=  12245 (10456-14245)  O/E=0.66% (0.57-0.77)  [PAF óbitos 0.65%]
+Nasofaringe        O=   16  E=    112 (66-184)  O/E=14.34% (8.68-24.13)  [PAF óbitos 16.56%]
+Ovário             O=   16  E=   2627 (1391-4844)  O/E=0.61% (0.33-1.15)  [PAF óbitos 0.35%]
+Pulmão             O=  316  E=  73245 (56388-94638)  O/E=0.43% (0.33-0.56)  [PAF óbitos 0.42%]
+Rim                O=   28  E=    136 (46-390)  O/E=20.52% (7.18-61.12)  [PAF óbitos 23.53%]
+
+== br_sexo
+Feminino           O=  118  E=  29922 (22799-39654)  O/E=0.39% (0.30-0.52)  [PAF óbitos 0.36%]
+Masculino          O=  600  E=  68208 (52067-89723)  O/E=0.88% (0.67-1.15)  [PAF óbitos 0.86%]

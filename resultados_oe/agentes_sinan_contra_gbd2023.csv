@@ -1,0 +1,22 @@
+﻿agente_sinan,campo,sim_todas_fichas,pct_sim_todas,pct_ignorado_ou_vazio_todas,sim_fichas_nos_pares,pct_sim_nos_pares,sim_pares_2023,agente_gbd,obitos_atribuiveis_gbd_brasil_2023,pct_dos_obitos_atribuiveis_gbd
+"Radiações não ionizantes","NAO_IONIZA",3159,44.2,22.4,143,19.9,42,"sem agente correspondente no GBD 2023","",""
+"Outras","OUTRO_EXP",3094,43.3,38.8,459,63.9,98,"sem agente correspondente no GBD 2023","",""
+"Hidrocarbonetos","HIDROCARBO",462,6.5,44.5,118,16.4,35,"hidrocarbonetos aromáticos policíclicos",151,2.2
+"Radiações ionizantes","IONIZANTES",380,5.3,42.4,16,2.2,2,"sem agente correspondente no GBD 2023","",""
+"Benzeno","BENZENO",376,5.3,44.3,102,14.2,25,"benzeno",72,1
+"Sílica","SILICA",367,5.1,44.3,128,17.8,33,"sílica",1065,15.3
+"Asbesto/amianto","ASBESTO",322,4.5,43.5,151,21,15,"amianto",4417,63.3
+"Óleos minerais","OLEOS",194,2.7,44.8,65,9.1,21,"sem agente correspondente no GBD 2023","",""
+"Aminas aromáticas","AMINA",133,1.9,44.9,46,6.4,20,"sem agente correspondente no GBD 2023","",""
+"Alcatrão","ALCATRAO",125,1.7,44.9,43,6,19,"sem agente correspondente no GBD 2023","",""
+"Cromo","CROMO",93,1.3,44.7,27,3.8,5,"cromo",41,0.6
+"Níquel","NIQUEL",44,0.6,45.2,20,2.8,4,"níquel",179,2.6
+"Cádmio","CADMIO",36,0.5,45.2,9,1.3,2,"cádmio",18,0.3
+"Berílio","BERILIO",34,0.5,45.1,2,0.3,1,"berílio",8,0.1
+"Hormônios","HORMONIO",25,0.3,44.9,3,0.4,1,"sem agente correspondente no GBD 2023","",""
+"Antineoplásicos","NEOPLASICO",11,0.2,44.8,2,0.3,1,"sem agente correspondente no GBD 2023","",""
+"(sem campo no SINAN)","","","","","","","","formaldeído",26,0.4
+"(sem campo no SINAN)","","","","","","","","escape de motores diesel",634,9.1
+"(sem campo no SINAN)","","","","","","","","ácido sulfúrico",190,2.7
+"(sem campo no SINAN)","","","","","","","","arsênio",175,2.5
+"(sem campo no SINAN)","","","","","","","","tricloroetileno",5,0.1
