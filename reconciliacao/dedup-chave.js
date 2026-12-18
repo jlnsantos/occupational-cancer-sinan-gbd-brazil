@@ -79,7 +79,7 @@ const exC = C.flatMap(x => x.slice(1)), exB = res.B_mesma_pessoa_e_cancer.flatMa
 console.log('excedentes C nos 4 sitios', exC.filter(r => AM.has(SIT[cid(r.DIAG_ESP)])).length, '| B nos 4 sitios', exB.filter(r => AM.has(SIT[cid(r.DIAG_ESP)])).length);
 console.log('grupos C com DT_DIAG diferentes', C.filter(x => new Set(x.map(r => r.DT_DIAG)).size > 1).length, 'de', C.length, '| com unidades diferentes', C.filter(x => new Set(x.map(r => r.ID_UNIDADE)).size > 1).length);
 // Saida agregada para o repositorio: cada numero citado no manuscrito e na Tabela S5.
-// As tres linhas de intervalo notificacao-diagnostico vem de ano-diagnostico.js (mesma pasta BRUTO) e sao acrescentadas a mao.
+// As tres linhas de intervalo notificacao-diagnostico seguem a mesma regra de ano-diagnostico.js (sexo conhecido, ano de DT_DIAG).
 // Uso: node dedup-chave.js <pasta BRUTO> <pasta resultados_oe>
 if (process.argv[3]) {
   const OUTD = process.argv[3]; const L = [];
@@ -107,6 +107,9 @@ if (process.argv[3]) {
   put('Leucemia 2022', 'digitadas de agosto a dezembro de 2022', l22.filter(r => mes(r.DT_DIGITA) >= '202208' && mes(r.DT_DIGITA) <= '202212').length);
   put('Leucemia 2022', 'diagnostico antes de 2022', l22.filter(r => ano(r.DT_DIAG) < '2022').length);
   for (const [a, n] of Object.entries(cnt(l22, r => ano(r.DT_DIAG))).sort()) put('Leucemia 2022', 'ano de diagnostico ' + a, n);
+  const anoD = r => { const m = String(r.DT_DIAG || '').match(/^(\d{4})/); return m ? +m[1] : null; };
+  for (const p of ['2007-2012', '2013-2018', '2019-2023']) { const lag = M.filter(r => ['M', 'F'].includes(r.CS_SEXO) && anoD(r) && per(r._ano) === p).map(r => r._ano - anoD(r));
+    put('intervalo notificacao-diagnostico', p + ': diagnostico dois ou mais anos antes da notificacao', `${lag.filter(x => x >= 2).length} de ${lag.length}`); }
   const q = s => /[",]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : s;
   fs.writeFileSync(path.join(OUTD, 'aglomerados_e_duplicidade.csv'), '﻿bloco,indicador,valor\n' + L.map(r => r.map(q).join(',')).join('\n') + '\n');
   console.log('gravado aglomerados_e_duplicidade.csv,', L.length, 'linhas');

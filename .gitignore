@@ -1,0 +1,12 @@
+# Detailed SINAN tables, generated locally by agrega-sinan.js (checksums in agregados_sinan/SHA256SUMS_local.txt)
+agregados_sinan/02_agregado_ano_uf_sexo_faixa_cid3.csv
+agregados_sinan/03_exposicoes_ano_uf_sexo_cid3.csv
+# Record-level and licensed inputs
+*.dbc
+*.dbf
+SINAN_CANC_*_BRUTO.csv
+*.zip
+gbd/*.zip
+S8/gbd/
+# Local output of the Table S8 program
+S8/monte_carlo_local.csv

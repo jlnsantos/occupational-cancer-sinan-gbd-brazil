@@ -35,7 +35,13 @@ const SIM = {}; for (const [a, sx, c45, c384] of simL) { if (sx !== 'masculino' 
   SIM[(sx === 'masculino' ? 'Masculino' : 'Feminino') + '|' + a] = { C45: +c45, 'C45+C38.4': +c45 + +c384 }; }
 const tot = parse(fs.readFileSync(path.join(RES, 'precisao_ampliada', 'oe_br_total.csv'), 'utf8'))[0];
 const E0 = +tot.esperado, RLI = +tot.razao_li, RLS = +tot.razao_ls;
-const O = 718, O_TETO = 1914; // análise principal e limite superior do numerador (Tabela S6)
+// Numerador da análise principal e limite superior (Tabela S6): pares do GBD mais as notificações sem CID, com CID inválido
+// ou fora dos capítulos C e D e com C80, lidas de fora_dos_pares_por_grupo_cid.csv (analise-agentes-fora.js).
+const FORA = Object.fromEntries(parse(fs.readFileSync(path.join(RES, 'fora_dos_pares_por_grupo_cid.csv'), 'utf8')).map(r => [r.grupo_cid, +r.n_2007_2023]));
+const O = +tot.notificados;
+if (FORA['Pares do GBD'] !== O) throw new Error('pares do GBD diferentes do numerador principal');
+const O_TETO = ['Pares do GBD', 'Sem CID', 'CID inválido ou fora de C e D', 'C80 localização não especificada'].reduce((t, g) => { if (FORA[g] === undefined) throw new Error('falta ' + g); return t + FORA[g]; }, 0);
+console.log('numerador', O, '| teto do numerador', O_TETO);
 const sitios = Object.values(SIT), out = ['base,sitio,esperado_principal,esperado_reescalado,fator'];
 const res = {};
 let conf = 0; // conferência do esperado principal pelo nível Brasil
@@ -61,3 +67,12 @@ for (const base of ['C45', 'C45+C38.4']) { const { t1 } = res[base], f = E0 / t1
   linhas.push(['amianto reescalado e teto do numerador', base, O_TETO, t1.toFixed(1), (100 * O_TETO / t1).toFixed(2), (RLI * f * O_TETO / O).toFixed(2), (RLS * f * O_TETO / O).toFixed(2)].join(',')); }
 fs.writeFileSync(path.join(RES, 'oe_amianto_reescalado.csv'), '\uFEFF' + out.join('\n') + '\n\n' + linhas.join('\n') + '\n');
 console.log(out.join('\n')); console.log(linhas.join('\n'));
+// Mesotelioma em 2023 (nota da Tabela S6): óbitos do GBD = óbitos atribuíveis / fração de óbitos, por sexo; incidência do GBD; óbitos do SIM.
+const OB = {}; for (const r of lerZip('A1_PAF_carcinogenos_UF_sexo_2023'))
+  if (r.location_name === 'Brasil' && r.cause_name === 'Mesotelioma' && r.measure_name.startsWith('Óbitos') && SEXOS.includes(r.sex_name)) OB[r.sex_name + '|' + r.metric_name] = +r.val;
+const ob23 = SEXOS.reduce((t, sx) => t + OB[sx + '|Número'] / OB[sx + '|Percentual'], 0);
+const inc23 = SEXOS.reduce((t, sx) => t + INC[k3('Mesotelioma', sx, 2023)], 0);
+const sim23 = b => SEXOS.reduce((t, sx) => t + SIM[sx + '|2023'][b], 0);
+const m23 = ['fonte,medida,valor', `GBD 2023,obitos por mesotelioma,${ob23.toFixed(1)}`, `GBD 2023,casos incidentes de mesotelioma,${inc23.toFixed(1)}`, `SIM 2023,obitos C45,${sim23('C45')}`, `SIM 2023,obitos C38.4,${sim23('C45+C38.4') - sim23('C45')}`];
+fs.writeFileSync(path.join(RES, 'mesotelioma_gbd_sim_2023.csv'), '\uFEFF' + m23.join('\n') + '\n');
+console.log(m23.join('\n'));

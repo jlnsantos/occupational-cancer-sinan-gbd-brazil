@@ -4,6 +4,7 @@
 // Incerteza por Monte Carlo: PAF e incidência em log-normal com mediana no valor do GBD e desvio tirado do UI 95%,
 // um sorteio comum a todas as células em cada iteração (correlação perfeita entre células, escolha conservadora).
 // Uso: node analise-oe.js <pasta GBD2023_OCUPACIONAL_NEOPLASIAS> <pasta agregados_sinan> <pasta de saída>
+// Grava também <pasta de saída>/precisao_ampliada, lida por reconciliacao/sensibilidade-sim.js, amianto-reescalado.js e tabelas-formato.js.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const [GBD, SIN, OUT] = process.argv.slice(2);
 if (!OUT) { console.error('uso: node analise-oe.js <gbd> <sinan> <saida>'); process.exit(1); }
@@ -113,7 +114,9 @@ for (const [nome, f] of Object.entries(GRUPOS)) {
   });
   resultados[nome] = linhas;
   const cab = Object.keys(linhas[0]);
-  fs.writeFileSync(path.join(OUT, `oe_${nome}.csv`), '﻿' + [cab.join(','), ...linhas.map(l => cab.map(k => typeof l[k] === 'number' ? fmt(l[k], k.startsWith('razao') ? 2 : (k === 'notificados' || k === 'incidencia_gbd') ? 0 : 1) : `"${l[k]}"`).join(','))].join('\n'));
+  // Mesma tabela duas vezes: arredondada como no artigo e, em precisao_ampliada/, com 4 casas nas razões e 3 nos esperados.
+  for (const [dir, dr, de] of [[OUT, 2, 1], [path.join(OUT, 'precisao_ampliada'), 4, 3]]) { fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, `oe_${nome}.csv`), '﻿' + [cab.join(','), ...linhas.map(l => cab.map(k => typeof l[k] === 'number' ? fmt(l[k], k.startsWith('razao') ? dr : (k === 'notificados' || k === 'incidencia_gbd') ? 0 : de) : `"${l[k]}"`).join(','))].join('\n')); }
 }
 
 // ---- conferências
